@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.jellypudding"
-version = "2.2"
+version = "2.3"
 
 repositories {
     mavenCentral()
@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-    paperweight.paperDevBundle("26.3.build.+")
+    paperweight.paperDevBundle("26.4.build.+")
 }
 
 java {
