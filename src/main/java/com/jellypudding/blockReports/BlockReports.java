@@ -51,8 +51,8 @@ public final class BlockReports extends JavaPlugin implements Listener {
         getCommand("blockreports").setExecutor(cmd);
         getCommand("blockreports").setTabCompleter(cmd);
 
-        // Command-based chat so players blocked from chatting by their account
-        // settings can still communicate (commands bypass the client-side block).
+        // Commands bypass the client-side block. Players whose account settings stop
+        // them chatting can still talk through these.
         getCommand("chat").setExecutor(new ChatCommand(this));
 
         // Private messaging that works for blocked players (vanilla /msg is blocked

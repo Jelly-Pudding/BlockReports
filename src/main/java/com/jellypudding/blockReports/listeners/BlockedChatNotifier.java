@@ -23,7 +23,7 @@ public class BlockedChatNotifier implements Listener {
     private final BlockReports plugin;
     private final NamespacedKey communicatedKey;
 
-    // Fast-path cache so active chatters don't schedule a player-data write per message.
+    // Keeps active chatters from scheduling a player-data write per message.
     private final Set<UUID> communicatedThisSession = ConcurrentHashMap.newKeySet();
 
     public BlockedChatNotifier(BlockReports plugin) {
@@ -37,7 +37,7 @@ public class BlockedChatNotifier implements Listener {
             return;
         }
         Player player = event.getPlayer();
-        // Give the client a moment to settle, then hint if they've never communicated.
+        // Give the client a moment to settle. Then hint if they've never communicated.
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
             if (!player.isOnline() || hasCommunicated(player)) {
                 return;

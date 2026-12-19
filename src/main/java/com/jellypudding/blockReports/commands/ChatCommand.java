@@ -82,7 +82,7 @@ public class ChatCommand implements CommandExecutor {
 
         // The client reads the name inside "<...>" and applies account-level chat filters to it 
         // (friends-only and blocked-player matching) which silently hides the message from players
-        // who have those restrictions. Using "name: message" gives the client no name to match so
+        // who have those restrictions. Using "name: message" gives the client no name to match and
         // it shows for everyone.
         Component rendered = player.displayName()
             .append(Component.text(": ", NamedTextColor.WHITE))
